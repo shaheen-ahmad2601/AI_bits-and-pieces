@@ -1,0 +1,1 @@
+RAG pipeline: documents to chunks to embeddings, question retrieves similar chunks, model answers with context.

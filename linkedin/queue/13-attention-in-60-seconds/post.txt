@@ -1,0 +1,19 @@
+Attention, the core idea behind transformers, in 60 seconds.
+
+Every token in your prompt creates three vectors:
+
+• Query: what am I looking for?
+• Key: what do I contain?
+• Value: what information do I pass on?
+
+For each token, the model compares its Query with every earlier token's Key using a dot product. High score = relevant.
+
+Those scores go through softmax, becoming weights that add up to 100%. The token's new representation is a weighted mix of everyone's Values.
+
+Example: in "The cat sat," the word "sat" ends up pulling most of its information from "cat." Now it "knows" who did the sitting.
+
+Do that with dozens of heads in parallel and dozens of layers stacked, and you get a model that tracks grammar, references and meaning across long text.
+
+It's matrix multiplication all the way down. Beautifully simple.
+
+#LLM #Transformers #MachineLearning #DeepLearning

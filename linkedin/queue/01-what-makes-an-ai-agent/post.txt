@@ -1,0 +1,20 @@
+A chatbot answers. An agent acts.
+
+That's the simplest way I've found to explain "agentic AI."
+
+Under the hood, most AI agents run the same loop:
+
+1. Observe: read the goal and the current state
+2. Think: decide the next step
+3. Act: call a tool (search, run code, query a database, send a request)
+4. Check: read the result and decide whether the goal is met
+
+Then repeat until done, or until a limit is hit.
+
+The model itself is the same LLM you chat with. What makes it an "agent" is the loop around it: tools it can call, memory of what it already tried, and a stopping condition.
+
+That's also why agents are an engineering problem, not just a prompting problem. Timeouts, retries, permissions and logging matter as much as the model.
+
+What's the first task you'd hand to an agent?
+
+#AgenticAI #AIAutomation #LLM #SoftwareEngineering

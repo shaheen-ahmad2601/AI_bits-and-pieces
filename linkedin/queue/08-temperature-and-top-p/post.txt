@@ -1,0 +1,21 @@
+Same prompt, different answer. Is the AI broken?
+
+No. It's sampling.
+
+For every next token, the model produces a probability for each word it knows. Something then has to pick one:
+
+• Temperature reshapes those probabilities. Low (0-0.3) = sharp and predictable. High (0.8+) = flatter and more varied.
+• Top-k keeps only the k most likely tokens.
+• Top-p keeps the smallest set of tokens whose probabilities add up to p (e.g. 0.9), then picks among them.
+
+A tiny example. Next word after "The cat sat on the…":
+mat 66% · floor 28% · other 6%
+At low temperature you'll almost always get "mat." At high temperature, "floor" shows up a lot more.
+
+Rule of thumb:
+→ Extraction, code, facts: low temperature
+→ Brainstorming, writing: higher
+
+Temperature 0 doesn't make a model smarter. It just makes it consistent.
+
+#LLM #GenerativeAI #PromptEngineering #AI

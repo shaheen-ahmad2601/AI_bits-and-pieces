@@ -1,0 +1,1 @@
+Illustration of the word strawberry split into three tokens with ID numbers.

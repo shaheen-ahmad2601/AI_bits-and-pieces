@@ -1,0 +1,23 @@
+Hot take: most "AI agent" projects should be plain automation.
+
+If you can draw the workflow as a fixed flowchart, you probably don't need an agent.
+
+Use simple automation when:
+• The steps are known in advance
+• The inputs are structured
+• Mistakes are expensive
+• You need the same result every time
+
+Use an agent when:
+• The path depends on what it discovers along the way
+• Inputs are messy (emails, documents, free text)
+• There are many possible next steps
+• A human can review the outcome
+
+Often the best design is a mix: a deterministic pipeline with one or two LLM steps where judgment is actually needed, like classifying an email or summarizing a document.
+
+Cheaper, faster, easier to test, and easier to explain to your team.
+
+Agree, or am I underselling agents?
+
+#AgenticAI #AIAutomation #SoftwareEngineering #GenerativeAI

@@ -1,0 +1,1 @@
+Diagram of the AI agent loop: observe, think, act, check, repeating until the goal is met.

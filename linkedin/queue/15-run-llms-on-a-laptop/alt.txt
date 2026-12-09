@@ -1,0 +1,1 @@
+Bar chart of 7B model memory: 14 GB at 16-bit, 7 GB at 8-bit, 4 GB at 4-bit.

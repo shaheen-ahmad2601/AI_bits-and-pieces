@@ -1,0 +1,16 @@
+Ever noticed a pause before an AI answer starts, then the words come fast?
+
+That's two different phases of inference.
+
+Prefill: the model reads your entire prompt in one parallel pass and builds a "KV cache," a stored summary of every token's keys and values. Long prompt = longer pause. This is your time-to-first-token.
+
+Decode: now it generates one token at a time, reusing the cache instead of re-reading everything. Each step is fast, but strictly one after another.
+
+Practical takeaways:
+• Huge prompts slow the start, not every token after it
+• Reusing the same system prompt can be cached by many providers
+• On local models, decode speed is limited mostly by memory bandwidth, not raw compute. That's why a 4-bit model often runs faster than a 16-bit one
+
+Same model, two very different bottlenecks.
+
+#LLM #AIEngineering #MachineLearning #GenerativeAI

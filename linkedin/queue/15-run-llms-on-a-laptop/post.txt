@@ -1,0 +1,18 @@
+You can run a capable LLM on a laptop. Quantization is the reason.
+
+A 7-billion-parameter model stored in 16-bit precision needs about 14 GB just for its weights.
+
+Quantization stores each weight in fewer bits:
+• 16-bit: ~14 GB
+• 8-bit: ~7 GB
+• 4-bit: ~4 GB
+
+How it works: weights are mapped onto a small grid of integers plus a scale factor per group of weights. You lose a little precision, but large models are surprisingly tolerant of it.
+
+Bonus: generating text is mostly limited by how fast memory can be read, so smaller weights also mean faster tokens per second.
+
+Tools like Ollama, llama.cpp and MLX make this a one-command setup. A great way to experiment privately and for free.
+
+What model are you running locally?
+
+#LLM #LocalAI #Quantization #MachineLearning

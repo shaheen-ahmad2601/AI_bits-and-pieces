@@ -1,0 +1,22 @@
+Every answer an LLM gives you is written one token at a time.
+
+Not one sentence. Not one word. One token, roughly 3-4 characters of English.
+
+Here's the whole process, simplified:
+
+→ Your prompt is split into tokens and turned into numbers
+→ The model runs one forward pass through dozens of layers
+→ It outputs a probability for every token in its vocabulary
+→ One token is picked
+→ That token is appended to the input, and the whole thing runs again
+
+A 300-word reply means roughly 400 of those loops.
+
+This one fact explains a lot:
+• why output tokens cost more than input tokens
+• why answers "stream" onto your screen
+• why a model can talk itself into a wrong answer: each token builds on the last
+
+I wrote a long, from-scratch guide on this pipeline (tokenization → attention → sampling). It's linked in my GitHub.
+
+#LLM #GenerativeAI #MachineLearning #AI

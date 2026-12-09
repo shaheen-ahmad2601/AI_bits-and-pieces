@@ -1,0 +1,52 @@
+name: LinkedIn auto-post
+
+on:
+  schedule:
+    # Every day at 04:00 UTC = 9:30 AM IST. The script itself only posts
+    # when the last post was at least 36 hours ago, so you get one post every 2 days.
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to do"
+        type: choice
+        default: dry-run
+        options:
+          - dry-run       # show the next post, touch nothing
+          - check-token   # verify the LinkedIn token works
+          - post-now      # publish the next post immediately
+
+permissions:
+  contents: write   # lets the workflow commit linkedin/state.json
+
+concurrency:
+  group: linkedin-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Run poster
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+        run: python linkedin/post_to_linkedin.py
+
+      - name: Save posting history
+        run: |
+          if [ -n "$(git status --porcelain linkedin/state.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add linkedin/state.json
+            git commit -m "LinkedIn: record published post"
+            git push
+          fi

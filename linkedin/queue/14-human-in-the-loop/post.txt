@@ -1,0 +1,24 @@
+The best AI agents know when to stop and ask.
+
+"Human in the loop" isn't a sign the AI isn't good enough. It's good system design.
+
+A simple way to decide where a human belongs:
+
+Let the agent act alone when the action is:
+→ reversible
+→ low-cost if wrong
+→ easy to verify later
+
+Ask a human first when the action is:
+→ irreversible (send, pay, delete, publish)
+→ visible to customers or the public
+→ outside the agent's normal pattern
+
+Design tips:
+• Show the human exactly what will happen, not a vague summary
+• Make approval one click, so people don't rubber-stamp out of fatigue
+• Log who approved what
+
+Autonomy should be earned per action, not granted all at once.
+
+#AgenticAI #AIAutomation #ProductDesign #AISafety

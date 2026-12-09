@@ -1,0 +1,1 @@
+Diagram showing many AI clients connecting to many tools through MCP as one common protocol.
