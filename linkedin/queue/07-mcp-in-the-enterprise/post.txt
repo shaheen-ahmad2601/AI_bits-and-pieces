@@ -1,0 +1,24 @@
+MCP (Model Context Protocol) made it easy to connect AI agents to tools.
+
+That's great for developers. It's also exactly why enterprises need a control point in the middle.
+
+Without one, every IDE assistant, chat app and background agent connects to whatever MCP servers someone installed, with whatever credentials they had lying around.
+
+The pattern I'd recommend is an MCP gateway: one governed endpoint between AI clients and tool servers.
+
+Every tool call goes through the same lifecycle:
+
+1. Discover: clients only see tools from a curated, security-reviewed registry
+2. Authenticate: both the user and the agent, using OAuth 2.1 as the MCP spec recommends for remote servers
+3. Authorize: per tool, per action, per user. "Can read Jira" ≠ "can close Jira tickets"
+4. Invoke: with timeouts and rate limits
+5. Filter the response: strip secrets and sensitive data before it reaches the model
+6. Audit: who called which tool, with what arguments, and what came back
+
+Plus registry governance: vetted servers, pinned versions, a named owner per server, and a kill switch to disable a tool in minutes.
+
+The payoff: build an integration once, use it safely in every AI client, and keep tokens out of prompts entirely.
+
+MCP is becoming the USB-C of AI tooling. USB-C still needs a surge protector.
+
+#MCP #AgenticAI #AIGovernance #EnterpriseAI

@@ -1,0 +1,1 @@
+Cost-aware LLM request path: cache, classify, route, trim context, reuse prompt prefixes and batch, with cost drivers, model tiers and spend guardrails.

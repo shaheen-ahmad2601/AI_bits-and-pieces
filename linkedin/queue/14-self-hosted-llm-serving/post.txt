@@ -1,0 +1,25 @@
+Self-hosting an open-weight LLM looks simple: download the model, put it behind an API.
+
+At real traffic it becomes a scheduling and memory problem.
+
+What's inside a modern serving stack (vLLM, TensorRT-LLM, TGI):
+
+1. Queue: admission control, priorities and per-tenant fairness
+2. Schedule: continuous batching, where requests join and leave the batch at every step and the GPU stays full
+3. Prefill: the whole prompt is processed in parallel. This is compute-bound and determines time-to-first-token
+4. KV cache: stored in paged blocks (PagedAttention) so memory isn't wasted and shared prefixes can be reused
+5. Decode: one token per step per sequence. This is memory-bandwidth-bound and determines tokens per second
+6. Stream: tokens go to the client as they're generated
+
+Around it:
+• Quantization (AWQ, GPTQ, FP8) shrinks weights, and since decode is bandwidth-bound, smaller often means faster too
+• Tensor parallelism when a model doesn't fit on one GPU
+• Speculative decoding: a small draft model proposes tokens and the big one verifies them in parallel
+• Prefix-aware routing, which sends repeat prompts to the replica that already caches them
+• Kubernetes with autoscaling on queue depth, not CPU
+
+SLOs to own: TTFT, time per output token, throughput per GPU, and GPU utilization.
+
+When does it pay off? Steady high volume, strict data residency, or your own fine-tuned weights. For spiky, low traffic, managed APIs usually win.
+
+#LLMInfrastructure #MLOps #vLLM #AIEngineering

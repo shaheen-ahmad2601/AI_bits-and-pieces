@@ -1,0 +1,1 @@
+Reference architecture for a production AI agent platform: gateway, agent runtime loop, knowledge and platform services, trust and control, verified outcomes, and governance layers.

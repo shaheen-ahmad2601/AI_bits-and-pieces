@@ -1,0 +1,1 @@
+Event-driven durable agent architecture: events through a bus into an idempotent, checkpointed workflow with agent steps, outbox side effects, and reliability patterns.

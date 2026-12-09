@@ -1,0 +1,26 @@
+If every team in your company calls OpenAI, Anthropic or Bedrock directly, you don't have an AI strategy. You have AI sprawl.
+
+Signs you need an LLM gateway:
+• API keys live in a dozen app configs
+• Nobody can answer "how much did team X spend on tokens last month?"
+• Switching models means code changes in every service
+• There's no single place to enforce "no customer PII to external models"
+
+An LLM gateway is one internal endpoint that every AI call goes through. On each request it can:
+
+1. Authenticate the calling team and check its quota
+2. Redact PII and secrets before anything leaves your network
+3. Serve exact or semantic cache hits without calling a model
+4. Route to the right model for the task, data classification and budget
+5. Retry and fail over to another provider when one degrades
+6. Validate the response and log tokens, cost and latency per team
+
+Tools like LiteLLM, Kong, Portkey or Azure API Management can do much of this. The pattern matters more than the product.
+
+The payoff is leverage: you can adopt a new model across the company in one config change, prove compliance with one log, and show finance exactly where the spend goes.
+
+It's the same lesson as API gateways a decade ago. Centralize the cross-cutting concerns so product teams can move fast.
+
+Is your org routing LLM traffic through a gateway yet?
+
+#AIArchitecture #PlatformEngineering #LLMOps #EnterpriseAI

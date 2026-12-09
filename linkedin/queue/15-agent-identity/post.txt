@@ -1,0 +1,26 @@
+Quick security question for any team shipping AI agents: when your agent updates a record, whose identity is that?
+
+If the answer is "a shared service account with broad access," that's a breach waiting to happen, and an audit nightmare when someone asks "who did this?"
+
+Agents need real identities, and every action should be attributable to both a human and an agent.
+
+The pattern:
+
+1. Authenticate the user (SSO, OIDC) and the agent workload (workload identity, e.g. SPIFFE or cloud IAM roles), separately
+2. Exchange tokens: the agent gets an on-behalf-of token for this user and this task (OAuth 2.0 Token Exchange, RFC 8693)
+3. Narrow the scope: only the tools and data the task needs, with a lifetime measured in minutes
+4. Check policy per action: is the user allowed? Is the agent allowed? Both must be true. Policy-as-code (Cedar, OPA) fits well here
+5. Call the tool, with the runtime injecting the token so it never appears in the prompt or the model's context
+6. Audit: user + agent + action + result, in a tamper-evident log
+
+Principles:
+• No shared keys. One identity per agent.
+• Short-lived credentials by default.
+• Least privilege per task, not per agent.
+• Secrets never in prompts. Anything in a prompt can end up in a log.
+
+This is the same zero-trust thinking we apply to microservices, extended to a new kind of workload that makes its own decisions.
+
+How is your team handling agent identity today?
+
+#AISecurity #AgenticAI #IdentityManagement #ZeroTrust

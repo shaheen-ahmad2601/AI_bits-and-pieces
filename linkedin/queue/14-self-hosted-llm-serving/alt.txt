@@ -1,0 +1,1 @@
+Self-hosted LLM serving stack: queue, continuous batching, prefill, paged KV cache, decode and streaming, with model optimizations, platform components, SLOs and cost trade-offs.

@@ -1,0 +1,28 @@
+Your LLM bill is mostly an architecture decision.
+
+The cheapest token is the one you never send, and the second cheapest is the one sent to the smallest model that can do the job.
+
+Where the money usually goes:
+• Long prompts: huge system prompts plus over-retrieved context, on every call
+• Oversized models: a frontier model classifying support tickets
+• Agent loops: one user task quietly becoming 30 model calls
+• Verbose outputs: output tokens typically cost several times more than input
+
+A cost-aware request path:
+
+1. Cache: exact and semantic cache hits skip the model entirely
+2. Classify: a small model or simple rules estimates how hard the request is
+3. Route: send it to the cheapest model that passes your evals, and escalate on low confidence
+4. Trim context: retrieve fewer, better chunks and summarize long histories
+5. Reuse prefixes: keep the stable part of the prompt first so provider prompt caching kicks in
+6. Batch: anything not user-facing goes through discounted batch APIs
+
+Then put guardrails on spend: budgets per tenant and feature, a maximum number of agent steps, concise output formats, and alerts on anomalies.
+
+Two rules I'd never break:
+→ Measure cost per successful task, not cost per call. A cheap model that fails twice isn't cheap.
+→ Never route away from quality. If evals drop, the saving isn't real.
+
+What's been your biggest single LLM cost win?
+
+#AIFinOps #LLMOps #AIArchitecture #GenerativeAI

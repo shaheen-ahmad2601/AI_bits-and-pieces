@@ -1,1 +1,0 @@
-Comparison of actions an agent can do alone versus actions that need human approval.

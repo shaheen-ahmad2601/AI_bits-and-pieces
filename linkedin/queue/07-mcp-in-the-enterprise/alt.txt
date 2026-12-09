@@ -1,0 +1,1 @@
+Enterprise MCP architecture: AI clients connect through an MCP gateway that handles discovery, authentication, authorization, invocation, response filtering and audit for MCP servers.

@@ -1,1 +1,0 @@
-Bar chart of next-token probabilities for 'The cat sat on the': mat 66 percent, floor 28 percent, other 6 percent.

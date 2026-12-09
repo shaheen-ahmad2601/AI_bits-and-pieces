@@ -1,0 +1,1 @@
+Defense-in-depth architecture against prompt injection: attack surface, six control layers, blast-radius limits and red-team testing.

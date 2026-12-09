@@ -1,0 +1,1 @@
+Supervisor multi-agent architecture: supervisor, research, analyst, writer and critic agents with shared state, protocols, and guidance on when multi-agent is worth the cost.

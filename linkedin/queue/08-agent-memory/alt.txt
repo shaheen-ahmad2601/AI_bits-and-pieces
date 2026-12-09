@@ -1,0 +1,1 @@
+Agent memory architecture: memory types, stores, and a lifecycle of capture, extract, consolidate, recall and forget, with design rules and privacy controls.

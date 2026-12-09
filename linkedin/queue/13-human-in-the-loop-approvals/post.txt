@@ -1,0 +1,25 @@
+"Human in the loop" often gets implemented as "ask a human about everything."
+
+That fails fast. Reviewers get flooded, start rubber-stamping, and the human check becomes theater.
+
+Better framing: autonomy is earned per action, not granted per agent.
+
+An approval workflow that scales:
+
+1. Propose: the agent outputs the exact action, its reasoning and its evidence, as a structured plan rather than free text
+2. Score risk: reversibility × impact × confidence × novelty
+3. Route: low risk executes automatically, high risk goes to a human, and the thresholds are set per action type
+4. Review: show the reviewer a diff (before → after), not a vague summary
+5. Decide: approve, edit, reject, or time out to the safe default
+6. Execute and learn: log the decision, and feed overrides back into evals and thresholds
+
+The metrics that tell you it's working:
+• Approval rate per action type. Consistently near 100% means it's a candidate for automation.
+• Time to decision. That's your bottleneck.
+• Override rate. High means the agent or the policy needs work.
+
+Design details matter more than people expect: one-click approval from Slack or Teams, a clear SLA with escalation, the evidence right next to the decision, and absolutely no path for an agent to approve itself.
+
+Done well, humans spend their attention only where their judgment changes the outcome.
+
+#AgenticAI #HumanInTheLoop #AIGovernance #AIAutomation

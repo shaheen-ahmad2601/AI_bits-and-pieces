@@ -1,0 +1,1 @@
+Delegated access architecture for AI agents: user and agent authentication, token exchange, scoped credentials, per-action policy checks, tool calls and audit.

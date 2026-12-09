@@ -1,1 +1,0 @@
-Five-step diagram of LLM tool calling: describe tools, model returns JSON call, your code runs it, result returned, model answers.

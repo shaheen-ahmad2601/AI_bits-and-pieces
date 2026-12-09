@@ -1,1 +1,0 @@
-Pipeline diagram: GitHub repo queue, daily GitHub Action, LinkedIn API, published post.

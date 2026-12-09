@@ -1,0 +1,1 @@
+AI release pipeline: version, offline eval, LLM judge, CI gate, canary and monitoring, with eval datasets, tooling, metrics and common traps.

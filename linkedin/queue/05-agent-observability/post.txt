@@ -1,0 +1,22 @@
+Your agent failed in production. A user says it "did something weird."
+
+Can you replay exactly what happened?
+
+With traditional services, logs and metrics usually get you there. With agents they don't, because the failure is rarely in one place. It's in the chain: a retrieval returned a stale doc → the plan used it → a tool was called with the wrong argument → the model confidently summarized the result.
+
+What agent observability actually needs:
+
+1. Instrumentation: every LLM call, tool call and retrieval wrapped in a span. OpenTelemetry now has GenAI semantic conventions for exactly this.
+2. One trace per task: parent span = the user's task, child spans = every step, so you see the whole story in order.
+3. Rich attributes: model, prompt version, token counts, tool name, status and latency on every step.
+4. Automatic scoring: run evaluators on a sample of production traces to catch quality drift before users report it.
+5. Alerts on agent-specific failures: loops, runaway token use, tool error spikes, not just 500s.
+6. A closed loop: every failing trace becomes a test case in your eval set.
+
+And do it privacy-first: redact before storage, set retention limits on raw prompts, and control who can read traces.
+
+Langfuse, Arize Phoenix and others make this approachable today.
+
+Agents you can't replay are agents you can't trust.
+
+#LLMOps #AgenticAI #Observability #OpenTelemetry

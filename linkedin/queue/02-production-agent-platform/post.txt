@@ -1,0 +1,23 @@
+Most teams think building an enterprise AI agent is about picking the right model.
+
+It isn't. The model is maybe 20% of the system. The other 80% is everything that makes it safe to put in front of thousands of users.
+
+Here's the reference architecture I'd start from:
+
+1. Front door: an API gateway with identity, rate limits and tenant isolation. The agent should always know who it's acting for.
+
+2. Agent runtime: a loop of understand → plan → retrieve → act → verify. The "verify" step is the one most demos skip, and the one production needs most.
+
+3. Knowledge & state: enterprise search, a vector index, short-term session memory and long-term memory, all permission-aware.
+
+4. Platform services: an LLM gateway (so you can swap models), a tool registry (increasingly MCP servers), secrets management and an event bus.
+
+5. Trust & control: guardrails, automated evals, a policy gate, and human approval for anything irreversible.
+
+6. Cross-cutting governance: step-level tracing, audit logs, cost budgets and compliance controls.
+
+The uncomfortable truth: a mediocre model inside this architecture beats a frontier model without it. You can upgrade the model in an afternoon. Retrofitting governance takes quarters.
+
+Which layer do teams underinvest in most, in your experience?
+
+#AgenticAI #AIArchitecture #EnterpriseAI #LLMOps

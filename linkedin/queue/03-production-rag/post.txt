@@ -1,0 +1,25 @@
+When a RAG system gives a wrong answer, the instinct is to blame the model.
+
+In practice, the cause is usually upstream: the right chunk was never retrieved, or the wrong one was.
+
+A production RAG pipeline has two halves.
+
+Ingestion (offline):
+→ Parse documents with layout awareness. Tables and headings carry meaning; plain text extraction destroys it.
+→ Chunk by structure, not by a fixed character count, and attach metadata: source, date, owner and permissions.
+→ Embed and index into both a vector index and a keyword index. Version your embeddings so you can re-index safely.
+
+Query (online):
+→ Rewrite the question and attach the user's permission context.
+→ Hybrid retrieval: dense vectors + BM25, fused (e.g. reciprocal rank fusion).
+→ Rerank the top 50 down to the top 5 with a cross-encoder, and drop anything the user can't access.
+→ Generate with citations, then check that every claim maps to a source.
+
+Three things that separate demos from production:
+• Permission-aware retrieval. No ACL on a chunk, no retrieval of that chunk.
+• A golden question set with known source documents, so you can measure retrieval recall on its own.
+• A freshness SLA. Stale indexes produce confident, outdated answers.
+
+Engineer the retrieval. The generation mostly takes care of itself.
+
+#RAG #GenerativeAI #AIArchitecture #LLM

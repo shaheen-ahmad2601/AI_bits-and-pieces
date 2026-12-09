@@ -1,0 +1,28 @@
+"Memory" in most agent demos means appending the whole chat history to the prompt.
+
+That works for 10 messages. It breaks at 10,000: cost explodes, latency grows, and models get worse at using information buried in very long contexts.
+
+Real agent memory needs a write path and a read path.
+
+Write path (mostly offline):
+→ Capture: log turns, tool results and outcomes as events
+→ Extract: pull out durable facts, preferences and decisions
+→ Consolidate: merge duplicates, resolve contradictions, keep provenance
+
+Read path (online, per task):
+→ Recall only what this task needs, using hybrid search plus recency
+→ Forget: expire, decay and honor deletion requests
+
+It also helps to separate memory types:
+• Working: the current context window
+• Short-term: this session's state
+• Episodic: what happened in past interactions
+• Semantic: stable facts and preferences about the user or domain
+
+Each has a different store and a different lifetime: Redis with a TTL, a vector store, a profile database, sometimes a knowledge graph.
+
+And treat memory as personal data from day one. Users should be able to see what's remembered, correct it and delete it. Memory writes should be audited, and nothing should ever cross a tenant boundary.
+
+Good memory makes an agent feel like a colleague. Bad memory makes it feel like surveillance.
+
+#AgenticAI #AIArchitecture #LLM #AIEngineering

@@ -1,0 +1,26 @@
+Prompt injection isn't a bug you patch. It's a property of systems that mix instructions and untrusted data in the same channel.
+
+So the question isn't "how do we block every injection?" It's "what can an injected instruction actually do?"
+
+The attack surface is bigger than the chat box:
+• Retrieved documents with hidden instructions
+• Emails and tickets the agent reads
+• Web pages it browses
+• Responses from third-party tools
+
+A defense-in-depth design I'd recommend:
+
+1. Screen input with classifiers (useful, but never sufficient alone)
+2. Isolate untrusted content: clearly mark it as data, never as instructions
+3. Least privilege: read-only tools by default, short-lived scoped credentials
+4. Check the plan: does this tool call fit the user's actual request? Policy-as-code helps here
+5. Validate output: block unexpected URLs, data exfiltration patterns and schema violations
+6. Require human approval for irreversible actions: send, pay, delete, publish
+
+Then assume something gets through anyway and limit the blast radius: egress allowlists, sandboxed code execution, and separate contexts for privileged and untrusted work.
+
+Finally, test like an attacker. Tools like garak and PyRIT help, and every known attack belongs in a CI regression suite.
+
+The safest agent isn't the one with the best filter. It's the one that can't do much damage even when the filter fails.
+
+#AISecurity #AgenticAI #PromptInjection #CyberSecurity

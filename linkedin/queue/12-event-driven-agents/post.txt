@@ -1,0 +1,27 @@
+The most valuable agents I can imagine in an enterprise don't have a chat window.
+
+They're triggered by events: a ticket arrives, an invoice lands, an alert fires, a nightly schedule kicks off. No one is waiting at a keyboard.
+
+That changes the engineering completely. An event-driven agent is a distributed system, and it inherits every distributed-systems problem:
+
+• Events get delivered more than once
+• Model calls time out or get rate-limited
+• Processes crash halfway through a task
+• Side effects (emails, refunds, updates) must happen exactly once
+
+The architecture I'd use:
+
+1. Trigger: consume from a durable event bus (Kafka, EventBridge)
+2. Deduplicate: an idempotency key per event, so a redelivery never re-runs the task
+3. Start a durable workflow (Temporal, Step Functions) so every step is checkpointed and survives restarts
+4. Agent steps: classify, decide, draft, with a timeout on every LLM and tool call
+5. Side effects via a transactional outbox, so external actions happen once and only once
+6. Complete, or compensate and alert (the saga pattern)
+
+Wrap it in the reliability basics: retries with backoff, a dead-letter queue for poison events, circuit breakers for model outages, and the ability to replay from the bus after a fix.
+
+And carry one correlation ID from the event through every LLM call to the final side effect.
+
+Chat is the demo. Events are where the ROI is.
+
+#AgenticAI #EventDrivenArchitecture #DistributedSystems #AIAutomation

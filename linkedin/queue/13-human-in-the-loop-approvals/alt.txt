@@ -1,0 +1,1 @@
+Human-in-the-loop approval workflow: propose, score risk, route, review, decide, execute and learn, with risk signals, review channels, UX guidance and failure modes.

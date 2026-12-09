@@ -1,0 +1,26 @@
+Multi-agent systems are having a moment. Most use cases don't need them.
+
+A single well-designed agent with good tools beats a committee of agents on cost, latency and debuggability, most of the time.
+
+When multi-agent does earn its complexity:
+• Different permissions: isolate the agent that can write to production from the one that browses the web
+• Context overflow: the full task genuinely doesn't fit in one context window
+• Parallel work: independent subtasks can run at the same time
+• Different expertise: specialist prompts, tools or models per domain
+
+The pattern I'd start with is the supervisor:
+
+1. A supervisor decomposes the task, assigns subtasks and defines "done"
+2. A research agent searches and retrieves, with read-only tools
+3. An analyst agent runs SQL and Python in a sandbox
+4. A writer agent drafts the deliverable
+5. A critic agent, ideally using a different model or prompt, checks facts, gaps and policy
+6. The supervisor merges the results, then accepts, revises or escalates to a human
+
+They share state through a task graph and artifacts, not by dumping everything into every prompt. Protocols like A2A (agent-to-agent) and MCP (agent-to-tool) are making these boundaries more standard.
+
+Budget for the costs: a token multiplier often several times a single agent, latency from handoffs, agents looping on each other, and errors cascading downstream.
+
+Start with one agent. Split only when you can name the reason.
+
+#MultiAgentSystems #AgenticAI #AIArchitecture #LLM

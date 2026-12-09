@@ -1,0 +1,26 @@
+Changing a prompt is a production deploy.
+
+So is upgrading the model, adding a tool, or tweaking retrieval settings. Yet many teams ship these with a quick manual check and a "looks good to me."
+
+The fix is to treat evals exactly like unit and integration tests.
+
+A release pipeline for AI changes:
+
+1. Version everything: prompts, model IDs, tool configs and retrieval settings live in git and go through code review
+2. Offline eval: run the change against your datasets, with deterministic checks first (format, required fields, exact facts)
+3. Judge: use LLM-as-judge for fuzzy qualities, calibrated against human ratings
+4. Gate: block the merge if any key metric regresses past its threshold
+5. Canary: send a small slice of traffic to the new version and compare it to the baseline
+6. Monitor: score live traffic continuously, with automatic rollback
+
+The datasets are the real asset:
+• A golden set of real tasks with expected outcomes
+• A failure set built from every past incident
+• An adversarial set for injection and abuse
+• A fresh sample of production traffic
+
+Common traps: eval sets too small to detect real differences, using the same model as both judge and candidate, letting datasets go stale, and only looking at averages when the worst cases are what hurt users.
+
+Teams that build this muscle ship AI changes weekly. Teams that don't, freeze.
+
+#LLMOps #AIEngineering #MLOps #GenerativeAI
