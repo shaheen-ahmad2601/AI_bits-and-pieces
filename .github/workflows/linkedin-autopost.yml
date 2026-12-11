@@ -2,9 +2,9 @@ name: LinkedIn auto-post
 
 on:
   schedule:
-    # Twice a week: Tuesday and Thursday at 04:30 UTC = 10:00 AM IST.
+    # Twice a week: Tuesday and Friday at 04:30 UTC = 10:00 AM IST.
     # (GitHub may start scheduled runs a few minutes late.)
-    - cron: "30 4 * * 2,4"
+    - cron: "30 4 * * 2,5"
   workflow_dispatch:
     inputs:
       mode:

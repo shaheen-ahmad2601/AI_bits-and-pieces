@@ -33,7 +33,7 @@ import requests
 ROOT = Path(__file__).resolve().parent
 QUEUE_DIR = ROOT / "queue"
 STATE_FILE = ROOT / "state.json"
-MIN_HOURS_BETWEEN_POSTS = 24  # cron runs Tue + Thu; this only guards against double posts
+MIN_HOURS_BETWEEN_POSTS = 24  # cron runs Tue + Fri; this only guards against double posts
 API = "https://api.linkedin.com"
 
 # Characters LinkedIn's "little text" format reserves; each must be escaped with "\".

@@ -11,7 +11,7 @@ Notes, guides and small automations on AI, by **Shaheen Khan** · AI_Labs.
 
 ## LinkedIn auto-poster
 
-A GitHub Action runs twice a week, **Tuesday and Thursday at 10:00 AM IST**. If at least 24 hours have passed since the last post, it publishes the next post from `linkedin/queue/` (text plus image) and records it in `linkedin/state.json`.
+A GitHub Action runs twice a week, **Tuesday and Friday at 10:00 AM IST**. If at least 24 hours have passed since the last post, it publishes the next post from `linkedin/queue/` (text plus image) and records it in `linkedin/state.json`.
 
 ```
 linkedin/
