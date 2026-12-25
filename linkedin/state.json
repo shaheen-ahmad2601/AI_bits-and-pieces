@@ -24,7 +24,12 @@
       "item": "05-agent-observability",
       "post_id": "urn:li:share:7541108850930630656",
       "posted_at": "2026-12-22T11:54:17+00:00"
+    },
+    {
+      "item": "06-prompt-injection-defense",
+      "post_id": "urn:li:share:7542192885912489984",
+      "posted_at": "2026-12-25T11:41:52+00:00"
     }
   ],
-  "last_posted_at": "2026-12-22T11:54:17+00:00"
+  "last_posted_at": "2026-12-25T11:41:52+00:00"
 }
